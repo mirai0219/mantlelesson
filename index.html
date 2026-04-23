@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantleスクール — RWA授業</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f0e8;
+    --accent: #00e5a0;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --line: #0a0a0f;
+    --card: #ffffff;
+    --stamp: #e63946;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--accent);
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .header-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .header-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--accent);
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  h1 span {
+    color: var(--accent);
+    display: inline-block;
+    position: relative;
+  }
+  .header-sub {
+    margin-top: 1rem;
+    font-size: 1rem;
+    opacity: 0.7;
+    max-width: 540px;
+    line-height: 1.7;
+  }
+  .header-badges {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    border: 1.5px solid;
+    padding: 0.3em 0.8em;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+  }
+  .badge-green { border-color: var(--accent); color: var(--accent); }
+  .badge-orange { border-color: var(--accent2); color: var(--accent2); }
+  .badge-purple { border-color: var(--accent3); color: #a78bfa; }
+
+  /* ===== MAIN ===== */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+
+  /* ===== LESSON CARDS ===== */
+  .lesson-card {
+    border: 2px solid var(--line);
+    border-radius: 4px;
+    background: var(--card);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .lesson-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .lesson-card-header {
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 2px solid var(--line);
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .lesson-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .lesson-title-wrap h2 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .lesson-title-wrap .sub {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.2rem;
+  }
+  .lesson-body {
+    padding: 1.5rem;
+  }
+
+  /* ===== ANALOGY BOX ===== */
+  .analogy-box {
+    background: #fff8e6;
+    border: 2px solid var(--accent2);
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    position: relative;
+  }
+  .analogy-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .analogy-label::before { content: '✏️'; font-size: 0.8rem; }
+  .analogy-box p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #333;
+  }
+
+  /* ===== ACCENT BOX ===== */
+  .accent-box {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .accent-box strong {
+    color: var(--accent);
+  }
+  .accent-box p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  /* ===== EXAMPLE LIST ===== */
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .example-item {
+    border: 1.5px solid #ddd;
+    border-radius: 3px;
+    padding: 1rem;
+    background: #fafafa;
+    position: relative;
+  }
+  .example-item::before {
+    content: attr(data-icon);
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .example-item h4 {
+    font-size: 0.9rem;
+    font-weight: 900;
+    margin-bottom: 0.3rem;
+  }
+  .example-item p {
+    font-size: 0.8rem;
+    color: #555;
+    line-height: 1.6;
+  }
+  .example-item .tag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    background: var(--ink);
+    color: var(--accent);
+    padding: 0.2em 0.5em;
+    border-radius: 2px;
+  }
+
+  /* ===== FLOW DIAGRAM ===== */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+  .flow-step {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.6em 1em;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .flow-step.green { background: var(--accent); color: var(--ink); }
+  .flow-step.orange { background: var(--accent2); color: #fff; }
+  .flow-step.purple { background: var(--accent3); color: #fff; }
+  .flow-arrow {
+    font-family: 'Space Mono', monospace;
+    color: #999;
+    font-size: 1rem;
+  }
+
+  /* ===== WHY MANTLE ===== */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .why-item {
+    border: 2px solid var(--line);
+    border-radius: 4px;
+    padding: 1.1rem;
+    background: var(--card);
+    box-shadow: 3px 3px 0 var(--ink);
+    position: relative;
+  }
+  .why-item .why-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .why-item h4 {
+    font-size: 0.95rem;
+    font-weight: 900;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+  .why-item p {
+    font-size: 0.8rem;
+    color: #555;
+    line-height: 1.65;
+  }
+  .why-item .highlight {
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  /* ===== DEFI SECTION ===== */
+  .defi-combo {
+    background: linear-gradient(135deg, #0a0a0f 60%, #1a0a2e);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 1.75rem;
+    margin-top: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .defi-combo::before {
+    content: 'DeFi × RWA';
+    position: absolute;
+    right: -10px; top: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 3rem;
+    font-weight: 700;
+    opacity: 0.05;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .defi-combo h3 {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .defi-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .defi-pill {
+    border: 1.5px solid;
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .defi-pill.g { border-color: var(--accent); color: var(--accent); }
+  .defi-pill.o { border-color: var(--accent2); color: var(--accent2); }
+  .defi-pill.p { border-color: #a78bfa; color: #a78bfa; }
+  .defi-combo p {
+    font-size: 0.875rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 0.6rem;
+  }
+  .defi-combo p strong {
+    color: var(--paper);
+  }
+
+  /* ===== SUMMARY ===== */
+  .summary-box {
+    border: 3px solid var(--accent);
+    border-radius: 4px;
+    background: var(--card);
+    padding: 2rem;
+    margin-top: 2rem;
+    box-shadow: 5px 5px 0 var(--ink);
+    position: relative;
+  }
+  .stamp {
+    position: absolute;
+    top: -1rem; right: 1.5rem;
+    background: var(--stamp);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.4em 0.8em;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    transform: rotate(2deg);
+  }
+  .summary-box h3 {
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.5rem;
+  }
+  .summary-list {
+    list-style: none;
+  }
+  .summary-list li {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border-bottom: 1px dashed #ddd;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .summary-list li:last-child { border-bottom: none; }
+  .summary-list li::before {
+    content: '→';
+    font-family: 'Space Mono', monospace;
+    color: var(--accent3);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  footer p {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    line-height: 1.6;
+  }
+  footer .mantle-tag {
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== SEPARATOR ===== */
+  .sep {
+    border: none;
+    border-top: 2px dashed #ccc;
+    margin: 2rem 0;
+  }
+
+  p { line-height: 1.8; font-size: 0.95rem; }
+  p + p { margin-top: 0.75rem; }
+
+  @media (max-width: 600px) {
+    .flow { flex-direction: column; align-items: flex-start; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-label">Mantleスクール — RWA部門</div>
+  <h1>🏫 みんなの<span>RWA</span>教室<br>by Mantle</h1>
+  <p class="header-sub">「現実世界の資産」をブロックチェーンに乗せるとどうなるの？<br>小学生でもわかる言葉で、MantleのRWAを一緒に学ぼう！</p>
+  <div class="header-badges">
+    <span class="badge badge-green">#RWA</span>
+    <span class="badge badge-orange">#DeFi</span>
+    <span class="badge badge-purple">#Mantle</span>
+    <span class="badge badge-green">#日本語コミュニティ</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- LESSON 1 -->
+  <div class="section-title">時間目01</div>
+  <div class="lesson-card">
+    <div class="lesson-card-header">
+      <span class="lesson-num">01</span>
+      <div class="lesson-title-wrap">
+        <h2>RWAってなに？</h2>
+        <div class="sub">Real-World Assets ＝ 現実世界の資産</div>
+      </div>
+    </div>
+    <div class="lesson-body">
+      <p>RWAとは、<strong>現実の世界にある「価値のあるもの」</strong>をデジタルデータ（トークン）に変えて、ブロックチェーン上で扱えるようにしたものです。</p>
+      <p>不動産・国債・金・株式・アート作品……これまで一部のお金持ちしか買えなかったものが、トークン化されることで<strong>誰でも小さな単位から</strong>持てるようになります。</p>
+
+      <div class="analogy-box">
+        <div class="analogy-label">小学生にもわかる例え</div>
+        <p>
+          🍕 <strong>「ピザのトークン化」で考えてみよう！</strong><br><br>
+          1枚のピザ（＝東京の1棟のビル）を1人で買うのは無理。<br>
+          でも8スライスに切って（＝トークンに分割して）、友達8人で1スライスずつ持てば買える！<br>
+          もし誰かが「自分のスライス（トークン）いらない」と言ったら、すぐ他の人に売れる。<br><br>
+          これがRWA＝「現実の資産のトークン化」のしくみです。
+        </p>
+      </div>
+
+      <div class="accent-box">
+        <p><strong>もっと具体的に言うと：</strong><br>
+        「東京の1棟ビル（価値10億円）」→ 1,000,000トークンに分割 → 1トークン=1,000円から誰でも買える。家賃収入もトークン数に比例して受け取れる。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 2 -->
+  <div class="section-title">時間目02</div>
+  <div class="lesson-card">
+    <div class="lesson-card-header">
+      <span class="lesson-num">02</span>
+      <div class="lesson-title-wrap">
+        <h2>MantleのRWA具体例 3選</h2>
+        <div class="sub">実際に何が動いているか見てみよう</div>
+      </div>
+    </div>
+    <div class="lesson-body">
+      <p>Mantleエコシステムでは、すでにいくつかのRWAプロジェクトが動いています。</p>
+
+      <div class="example-grid">
+
+        <div class="example-item" data-icon="🏦">
+          <h4>mETH Protocol<br>× 米国債RWA</h4>
+          <p>ETHをステーキングして得た利回りを、米国国債などのRWAに再投資。安定した現実資産の利回りと、crypto利回りを同時に得られる。</p>
+          <span class="tag">#yield #mETH</span>
+        </div>
+
+        <div class="example-item" data-icon="📈">
+          <h4>xStock on Mantle</h4>
+          <p>テスラやAppleなどの<strong>米国株をトークン化</strong>してMantle上で取引できるプロジェクト。株式市場が閉まっている夜中でも24時間売買可能。</p>
+          <span class="tag">#株式RWA #xStock</span>
+        </div>
+
+        <div class="example-item" data-icon="🏘️">
+          <h4>不動産トークン化</h4>
+          <p>Mantleの高速・低コストチェーンを使い、不動産をトークン化。家賃収入をオンチェーンで分配するモデルが開発中。少額から世界中の物件に投資できる未来へ。</p>
+          <span class="tag">#不動産 #RealEstate</span>
+        </div>
+
+        <div class="example-item" data-icon="🥇">
+          <h4>ゴールド＆コモディティ</h4>
+          <p>金・銀・石油などの商品（コモディティ）をトークン化。現物を保管するコストなしに、価格変動の恩恵だけを受けられる。</p>
+          <span class="tag">#Gold #Commodity</span>
+        </div>
+
+        <div class="example-item" data-icon="🎨">
+          <h4>アート＆コレクション</h4>
+          <p>価値ある名画や希少品をトークン化。1億円の絵画に1万円から「部分オーナー」として参加できる。売れたら利益を比例配分。</p>
+          <span class="tag">#Art #NFT超え</span>
+        </div>
+
+        <div class="example-item" data-icon="🏢">
+          <h4>プライベートクレジット</h4>
+          <p>中小企業への融資をトークン化。投資家が直接融資に参加でき、返済利息を受け取れる。銀行を介さないP2P融資の進化形。</p>
+          <span class="tag">#PrivateCredit</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 3 -->
+  <div class="section-title">時間目03</div>
+  <div class="lesson-card">
+    <div class="lesson-card-header">
+      <span class="lesson-num">03</span>
+      <div class="lesson-title-wrap">
+        <h2>DeFi × RWA で何が起きる？</h2>
+        <div class="sub">組み合わせると「お金が働く」仕組みになる</div>
+      </div>
+    </div>
+    <div class="lesson-body">
+
+      <div class="analogy-box">
+        <div class="analogy-label">小学生にもわかる例え</div>
+        <p>
+          🔁 <strong>「貯金箱が自分でお金を増やしてくれる」イメージ！</strong><br><br>
+          ふつうの貯金箱はお金を入れておくだけ。<br>
+          でもDeFi×RWAの貯金箱は、「中に入れたお金で国債を買い、利息が入ってきて、その利息でまた国債を買い……」を<strong>自動で繰り返してくれる魔法の貯金箱</strong>。<br>
+          しかも24時間365日、人間なしで動いている。
+        </p>
+      </div>
+
+      <div class="defi-combo">
+        <h3>⚡ DeFi × RWA コンボの流れ</h3>
+
+        <div class="flow">
+          <span class="flow-step">① ETHを預ける</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step green">② mETHを受け取る</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step orange">③ RWA利回り付与</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step purple">④ AaveでさらにBorrow</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step">⑤ 複利で増殖🚀</span>
+        </div>
+
+        <div class="defi-row">
+          <span class="defi-pill g">Lending（貸し借り）</span>
+          <span class="defi-pill o">Yield Farming</span>
+          <span class="defi-pill p">担保としてRWA利用</span>
+        </div>
+
+        <p><strong>Mantle × Aaveの連携</strong>では、RWAトークンを担保に入れてステーブルコインを借りることができます。現実資産を「売らずに」流動性を得られるのが革命的なポイント。</p>
+
+        <p>さらに<strong>Fluxion・Elfa</strong>などのMantle上DeFiプロトコルでは、RWA由来の安定利回りと、DeFiの高利回りを組み合わせた戦略が可能に。「守り（RWAの安定性）」と「攻め（DeFiの高APY）」を両立できます。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON 4 -->
+  <div class="section-title">時間目04</div>
+  <div class="lesson-card">
+    <div class="lesson-card-header">
+      <span class="lesson-num">04</span>
+      <div class="lesson-title-wrap">
+        <h2>なぜMantleじゃないとダメなの？</h2>
+        <div class="sub">他のチェーンじゃダメな理由を徹底解説</div>
+      </div>
+    </div>
+    <div class="lesson-body">
+
+      <div class="analogy-box">
+        <div class="analogy-label">小学生にもわかる例え</div>
+        <p>
+          🛣️ <strong>「高速道路の例え」</strong><br><br>
+          RWAを運ぶトラック（トランザクション）が走る道路がチェーンです。<br>
+          古い道路（高ガス代チェーン）は渋滞＆通行料が高くて、ちょっと荷物を運ぶだけで大損。<br>
+          Mantleは<strong>「超広くて無料に近い高速道路」</strong>。小さな荷物（少額RWA取引）でもガンガン運べる！
+        </p>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="why-item">
+          <span class="why-icon">⚡</span>
+          <h4>超低コスト</h4>
+          <p>Ethereum L1の<span class="highlight">数百分の1</span>のガス代。少額RWA投資でも手数料が利益を食わない。</p>
+        </div>
+
+        <div class="why-item">
+          <span class="why-icon">🔒</span>
+          <h4>Ethereum級のセキュリティ</h4>
+          <p>EthereumのL2として、本番級の<span class="highlight">セキュリティを継承</span>。現実資産を預けるのに十分な信頼性。</p>
+        </div>
+
+        <div class="why-item">
+          <span class="why-icon">🏛️</span>
+          <h4>巨大な機関資本</h4>
+          <p>Mantle Treasuryは<span class="highlight">数十億ドル規模</span>。これがmETHやRWAの安定した流動性を支える。</p>
+        </div>
+
+        <div class="why-item">
+          <span class="why-icon">🤝</span>
+          <h4>機関投資家との連携</h4>
+          <p>Mantle Financeは<span class="highlight">伝統金融（TradFi）</span>との橋渡しに特化。RWAを本気でオンチェーンに乗せる設計。</p>
+        </div>
+
+        <div class="why-item">
+          <span class="why-icon">🌐</span>
+          <h4>EVM完全互換</h4>
+          <p>既存のDeFiプロトコル（Aave等）がそのまま動く。RWAとDeFiを<span class="highlight">シームレスに組み合わせ</span>できる。</p>
+        </div>
+
+        <div class="why-item">
+          <span class="why-icon">🚀</span>
+          <h4>AI×RWAの最前線</h4>
+          <p>チューリングテスト・ハッカソンなど<span class="highlight">AI×Web3</span>の取り組みも活発。次世代の自律型RWA管理も視野に。</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-box">
+    <span class="stamp">📝 まとめ</span>
+    <h3>🎓 今日の授業のまとめ</h3>
+    <ul class="summary-list">
+      <li>RWA＝現実の資産（株・不動産・国債など）をトークン化して、誰でも小額から持てるようにする革命</li>
+      <li>ピザを8スライスに切り分けるように、1億円のビルを100万トークンに分けて1,000円から買える</li>
+      <li>MantleではxStock（米国株）・mETH×国債・不動産トークンなど実際のRWAが動いている</li>
+      <li>DeFiと組み合わせると「RWAを担保に借入→再投資」の複利戦略が可能になる魔法の金融に</li>
+      <li>Mantleが選ばれる理由は「超低コスト＋Ethereumのセキュリティ＋機関資本＋DeFi互換」の四重奏</li>
+      <li>現実世界とブロックチェーンの橋渡し役として、Mantleは今最も注目すべきL2チェーン</li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <span class="mantle-tag">⬡ Mantleスクール — RWA授業</span>
+  <p>
+    本コンテンツは @0xMantleJP 「Mantleスクールの先生になろう」キャンペーン参加作品です。<br>
+    #Mantle #RWA #MantleJP #0xMantleJP
+  </p>
+</footer>
+
+</body>
+</html>
